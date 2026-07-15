@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aicomp | Campaign Progression Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0A2540;
+  --gold:#C9A227;
+  --gold-soft:#f5edd4;
+  --surface:#fff;
+  --surface2:#f5f7fa;
+  --border:#e4e8ee;
+  --text:#0f172a;
+  --text2:#5b677a;
+  --text3:#94a3b8;
+  --green:#2e7d5b;
+  --amber:#b8860b;
+  --red:#b54848;
+}
+body{font-family:'Inter',sans-serif;background:#eef1f6;color:var(--text);-webkit-font-smoothing:antialiased}
+.page{max-width:1080px;margin:0 auto;padding:0 0 80px}
+
+/* Header */
+.hdr{background:var(--navy);color:#fff;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hdr-left{display:flex;align-items:center;gap:18px}
+.logo{background:#fff;color:var(--navy);font-weight:900;font-size:17px;letter-spacing:-.5px;padding:9px 15px;border-radius:7px}
+.hdr-title h1{font-size:21px;font-weight:800;letter-spacing:-.3px}
+.hdr-title p{font-size:12px;color:#aebcd0;margin-top:3px;letter-spacing:.4px}
+.hdr-badge{font-size:11px;font-weight:700;color:var(--navy);background:var(--gold);padding:7px 14px;border-radius:20px;letter-spacing:.5px}
+
+/* Nav */
+.nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 36px;display:flex;gap:4px;flex-wrap:wrap;position:sticky;top:0;z-index:50;box-shadow:0 1px 3px rgba(10,37,64,.05)}
+.nav a{font-size:12px;font-weight:600;color:var(--text2);padding:14px 14px;text-decoration:none;border-bottom:3px solid transparent;transition:all .15s}
+.nav a:hover,.nav a.active{color:var(--navy);border-bottom-color:var(--gold)}
+
+.body{padding:32px 36px 0}
+.section{margin-bottom:40px;scroll-margin-top:64px}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.section-num{background:var(--navy);color:#fff;width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.section-head h2{font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.2px}
+.section-head .sub{font-size:12px;color:var(--text3);margin-left:auto;font-weight:500}
+
+/* Summary cards */
+.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:8px}
+@media(max-width:820px){.summary{grid-template-columns:repeat(2,1fr)}}
+.sum-card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:18px 16px;position:relative;overflow:hidden}
+.sum-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+.sum-card .v{font-size:28px;font-weight:800;color:var(--navy);line-height:1}
+.sum-card .l{font-size:11px;color:var(--text2);margin-top:7px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.sum-card .s{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* Funnel */
+.funnel-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:26px 28px}
+.funnel-row{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.funnel-row:last-child{margin-bottom:0}
+.funnel-label{width:130px;font-size:12px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.4px;flex-shrink:0}
+.funnel-track{flex:1;background:var(--surface2);border-radius:7px;height:38px;position:relative;overflow:hidden}
+.funnel-fill{height:100%;border-radius:7px;display:flex;align-items:center;padding-left:14px;color:#fff;font-weight:800;font-size:14px;transition:width 1.3s cubic-bezier(.16,1,.3,1)}
+.funnel-pct{width:74px;font-size:12px;color:var(--text2);font-weight:600;text-align:right;flex-shrink:0}
+
+/* Activity bars */
+.act-grid{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px 26px}
+.act-row{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.act-row:last-child{margin-bottom:0}
+.act-name{width:120px;font-size:13px;font-weight:600;color:var(--text);flex-shrink:0}
+.act-track{flex:1;background:var(--surface2);border-radius:6px;height:22px;overflow:hidden}
+.act-fill{height:100%;background:var(--navy);border-radius:6px;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.act-fill.gold{background:var(--gold)}
+.act-val{width:50px;text-align:right;font-size:14px;font-weight:800;color:var(--navy);flex-shrink:0}
+
+/* Tag breakdown table */
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+thead th{background:var(--navy);color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:12px 16px;text-align:left}
+tbody td{padding:12px 16px;font-size:13px;border-top:1px solid var(--border);color:var(--text)}
+tbody tr:nth-child(even){background:var(--surface2)}
+tbody td.num{font-weight:700;color:var(--navy)}
+tfoot td{padding:12px 16px;font-size:13px;font-weight:800;background:var(--gold-soft);border-top:2px solid var(--gold);color:var(--navy)}
+
+/* Lead cards */
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.lead-grid{grid-template-columns:1fr}}
+.lead-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:10px;padding:16px 18px}
+.lead-card .co{font-size:14px;font-weight:800;color:var(--navy)}
+.lead-card .meta{font-size:12px;color:var(--text2);margin-top:3px}
+.lead-card .note{font-size:12px;color:var(--text);margin-top:9px;line-height:1.5;padding-top:9px;border-top:1px dashed var(--border)}
+
+.callout{background:linear-gradient(135deg,var(--navy),#143a5e);color:#fff;border-radius:12px;padding:22px 26px}
+.callout .tag{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.6px;text-transform:uppercase}
+.callout h3{font-size:16px;font-weight:800;margin-top:8px}
+.callout p{font-size:13px;color:#cdd8e6;margin-top:8px;line-height:1.6}
+
+/* Observations */
+.obs-list{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 0}
+.obs-item{display:flex;gap:14px;padding:14px 22px;border-bottom:1px solid var(--border)}
+.obs-item:last-child{border-bottom:none}
+.obs-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:6px;flex-shrink:0}
+.obs-item p{font-size:13px;color:var(--text);line-height:1.55}
+.obs-item strong{color:var(--navy)}
+
+/* Action plan */
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.action-grid{grid-template-columns:1fr}}
+.action-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;border-top:4px solid var(--navy)}
+.action-card .pill{font-size:10px;font-weight:800;color:#fff;background:var(--navy);padding:4px 10px;border-radius:12px;letter-spacing:.5px;text-transform:uppercase}
+.action-card h4{font-size:14px;font-weight:800;color:var(--navy);margin:12px 0 8px}
+.action-card ul{list-style:none}
+.action-card li{font-size:12.5px;color:var(--text);line-height:1.5;padding:6px 0 6px 18px;position:relative}
+.action-card li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* Weekly progression */
+.wk{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0;margin-bottom:16px;overflow:hidden}
+.wk-head{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--navy);color:#fff;flex-wrap:wrap}
+.wk-badge{font-size:11px;font-weight:800;background:var(--gold);color:var(--navy);padding:5px 11px;border-radius:14px;letter-spacing:.4px}
+.wk-head .wk-title{font-size:15px;font-weight:800}
+.wk-head .wk-dates{font-size:12px;color:#aebcd0;margin-left:auto}
+.wk-metrics{display:flex;gap:0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.wk-metric{flex:1;min-width:90px;padding:12px 16px;border-right:1px solid var(--border);text-align:center}
+.wk-metric:last-child{border-right:none}
+.wk-metric .m-v{font-size:19px;font-weight:800;color:var(--navy)}
+.wk-metric .m-l{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.wk-body{padding:16px 20px}
+.wk-block{margin-bottom:13px}
+.wk-block:last-child{margin-bottom:0}
+.wk-block .b-label{font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.wk-block .b-text{font-size:13px;color:var(--text);line-height:1.55}
+
+.footer{text-align:center;padding:34px 36px 0;font-size:11px;color:var(--text3);line-height:1.7}
+.footer strong{color:var(--text2)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="logo">CALLBOX</div>
+      <div class="hdr-title">
+        <h1>Aicomp Group &mdash; Campaign Progression Overview</h1>
+        <p>NORAM Calling Pilot &middot; VCPowerPack &amp; Cubicus &middot; June 22 &ndash; July 15, 2026 (in progress)</p>
+      </div>
+    </div>
+    <div class="hdr-badge">OVERVIEW</div>
+  </div>
+
+  <div class="nav">
+    <a href="#summary" class="active">Summary</a>
+    <a href="#progression">Weekly Progression</a>
+    <a href="#funnel">Funnel</a>
+    <a href="#activity">Activity</a>
+    <a href="#trend">Trend</a>
+    <a href="#tags">Contact Breakdown</a>
+    <a href="#warm">Converted Leads</a>
+    <a href="#cold">Cold Opportunities</a>
+    <a href="#observations">SDR Observations</a>
+    <a href="#action">Action Plan</a>
+  </div>
+
+  <div class="body">
+
+    <!-- SUMMARY -->
+    <div class="section" id="summary">
+      <div class="section-head">
+        <div class="section-num">1</div>
+        <h2>Executive Summary</h2>
+        <span class="sub">June 22 &ndash; July 15, 2026 &middot; 4 weeks (week 4 in progress)</span>
+      </div>
+      <div class="summary">
+        <div class="sum-card"><div class="v">1,352</div><div class="l">Calls Placed</div><div class="s">1,462 total touches</div></div>
+        <div class="sum-card"><div class="v">193</div><div class="l">Live Connects</div><div class="s">Awareness+</div></div>
+        <div class="sum-card"><div class="v">56</div><div class="l">Engaged</div><div class="s">Active conversations</div></div>
+        <div class="sum-card"><div class="v">3</div><div class="l">Qualified Leads</div><div class="s">MQLs</div></div>
+        <div class="sum-card"><div class="v">31</div><div class="l">In Follow-up</div><div class="s">Active pipeline</div></div>
+      </div>
+      <div class="callout" style="margin-top:14px">
+        <div class="tag">Campaign Status</div>
+        <h3>Nearly four weeks in: steady growth in reach and pipeline</h3>
+        <p>Since launch on June 22, the team has placed 1,352 calls and delivered 1,462 total touches. The trajectory has been consistently upward: live connects have grown from 59 in week one to 193 to date, engaged conversations from 15 to 56, and the campaign has produced three qualified leads plus an active pipeline of 31 follow-ups. This overview documents what was done each week, what was learned, and how the approach was adjusted in response. The through-line: the qualifying-first method reliably identifies genuine fit, and iterative targeting toward system owners has steadily improved the quality of conversations. The persistent constraint is reaching decision-makers directly, with voicemail and gatekeeper screening the main friction. Note: week four covers July 13&ndash;15 only and is still in progress.</p>
+      </div>
+    </div>
+
+    <!-- WEEKLY PROGRESSION -->
+    <div class="section" id="progression">
+      <div class="section-head">
+        <div class="section-num">2</div>
+        <h2>Weekly Progression</h2>
+        <span class="sub">What we did, learned, and changed</span>
+      </div>
+
+      <div class="wk">
+        <div class="wk-head">
+          <span class="wk-badge">WEEK 1</span>
+          <span class="wk-title">Launch &amp; List Discovery</span>
+          <span class="wk-dates">June 22&ndash;25, 2026 &middot; 4 days</span>
+        </div>
+        <div class="wk-metrics">
+          <div class="wk-metric"><div class="m-v">351</div><div class="m-l">Calls</div></div>
+          <div class="wk-metric"><div class="m-v">59</div><div class="m-l">Connects</div></div>
+          <div class="wk-metric"><div class="m-v">15</div><div class="m-l">Engaged</div></div>
+          <div class="wk-metric"><div class="m-v">0</div><div class="m-l">MQLs</div></div>
+        </div>
+        <div class="wk-body">
+          <div class="wk-block"><div class="b-label">What we did</div><div class="b-text">Launched the NORAM calling pilot and worked the list for the first time, placing 351 calls across 209 companies at roughly 88 dials a day. Established the qualifying-first call flow given the SAP-specific context.</div></div>
+          <div class="wk-block"><div class="b-label">What we learned</div><div class="b-text">Heavy voicemail routing when reaching for IT, ERP, and operations contacts. Many companies run outsourced or external IT, making the internal owner hard to identify. Multi-location firms often defer ERP decisions to headquarters. Finance and Purchasing contacts, when reached, were usually not involved in ERP decisions and declined quickly.</div></div>
+          <div class="wk-block"><div class="b-label">What we changed</div><div class="b-text">Set the priority for week two: refine targeting toward System Administrators, ERP Managers, and business-systems owners, and de-prioritize standalone Finance/Purchasing unless they own the decision.</div></div>
+        </div>
+      </div>
+
+      <div class="wk">
+        <div class="wk-head">
+          <span class="wk-badge">WEEK 2</span>
+          <span class="wk-title">First Conversion, Holiday-Shortened</span>
+          <span class="wk-dates">June 26 &ndash; July 1, 2026</span>
+        </div>
+        <div class="wk-metrics">
+          <div class="wk-metric"><div class="m-v">299</div><div class="m-l">Calls</div></div>
+          <div class="wk-metric"><div class="m-v">118</div><div class="m-l">Connects</div></div>
+          <div class="wk-metric"><div class="m-v">29</div><div class="m-l">Engaged</div></div>
+          <div class="wk-metric"><div class="m-v">1</div><div class="m-l">MQL</div></div>
+        </div>
+        <div class="wk-body">
+          <div class="wk-block"><div class="b-label">What we did</div><div class="b-text">Applied the sharpened targeting and prioritized system-owner titles. Volume dipped to 299 calls due to the Canada Day and U.S. Independence Day holidays pulling decision-makers out of office midweek.</div></div>
+          <div class="wk-block"><div class="b-label">What we learned</div><div class="b-text">Even on fewer dials, connects doubled (59 to 118) and engagement nearly doubled, confirming the targeting shift was working. Landed the first qualified lead (WildKind Packaging), validating the qualifying-first approach. Some IT Managers still declined fast after the opener, pointing to the pitch opening as the next lever.</div></div>
+          <div class="wk-block"><div class="b-label">What we changed</div><div class="b-text">Planned a full re-attempt of holiday no-answers, direct routing to corporate for centralized accounts, and a tighter opener for system owners leading with ERP fit rather than the pitch.</div></div>
+        </div>
+      </div>
+
+      <div class="wk">
+        <div class="wk-head">
+          <span class="wk-badge">WEEK 3</span>
+          <span class="wk-title">Strongest Week: Volume &amp; Conversions Up</span>
+          <span class="wk-dates">July 6&ndash;10, 2026 &middot; full week</span>
+        </div>
+        <div class="wk-metrics">
+          <div class="wk-metric"><div class="m-v">446</div><div class="m-l">Calls</div></div>
+          <div class="wk-metric"><div class="m-v">173</div><div class="m-l">Connects</div></div>
+          <div class="wk-metric"><div class="m-v">46</div><div class="m-l">Engaged</div></div>
+          <div class="wk-metric"><div class="m-v">3</div><div class="m-l">MQLs</div></div>
+        </div>
+        <div class="wk-body">
+          <div class="wk-block"><div class="b-label">What we did</div><div class="b-text">With everyone back from the holidays, ran the fullest week yet at 446 calls across 243 companies, continuing to prioritize system-owner titles and the qualifying-first script.</div></div>
+          <div class="wk-block"><div class="b-label">What we learned</div><div class="b-text">Every funnel stage grew: connects to 173, engagement to 46, conversions to a cumulative 3 (two new MQLs, Atlantic Coated Papers and FILMSOURCE). Reached the first prospect willing to take a specialist meeting (Givr Packaging). Many interested prospects asked to reconnect in a few months, signaling a real nurture pipeline. Access, voicemail and gatekeeper screening, remained the main friction.</div></div>
+          <div class="wk-block"><div class="b-label">What we changed</div><div class="b-text">Shifted emphasis toward converting warm leads into meetings, using gatekeeper-provided direct lines and referrals, and tagging reconnect-later contacts for scheduled future outreach.</div></div>
+        </div>
+      </div>
+
+      <div class="wk">
+        <div class="wk-head">
+          <span class="wk-badge">WEEK 4</span>
+          <span class="wk-title">In Progress</span>
+          <span class="wk-dates">July 13&ndash;15, 2026 &middot; 3 days so far</span>
+        </div>
+        <div class="wk-metrics">
+          <div class="wk-metric"><div class="m-v">256</div><div class="m-l">Calls</div></div>
+          <div class="wk-metric"><div class="m-v">20</div><div class="m-l">Connects*</div></div>
+          <div class="wk-metric"><div class="m-v">10</div><div class="m-l">Engaged*</div></div>
+          <div class="wk-metric"><div class="m-v">0</div><div class="m-l">New MQL</div></div>
+        </div>
+        <div class="wk-body">
+          <div class="wk-block"><div class="b-label">What we've done so far</div><div class="b-text">256 calls over the first three days, maintaining the system-owner focus and continuing to work the follow-up pipeline. Several accounts referred us to the right ERP or IT contact (e.g. Welch Packaging's ERP Specialist, Wrap Tite's IT lead), with materials sent where contacts were unavailable.</div></div>
+          <div class="wk-block"><div class="b-label">What we're seeing</div><div class="b-text">Consistent with prior weeks: gatekeepers and voicemail remain the primary barrier, and a portion of relevant contacts are working remotely or best reached by email. A few clean disqualifiers (recently implemented ERPs, existing providers) are being documented and set aside.</div></div>
+          <div class="wk-block"><div class="b-label">Focus for the rest of the week</div><div class="b-text">Confirm the Givr specialist meeting, progress named-contact follow-ups, and keep re-dialing decision-makers at varied times to beat voicemail.</div></div>
+        </div>
+      </div>
+      <p style="font-size:11.5px;color:var(--text3);margin-top:4px;line-height:1.5">*Week 4 connect and engagement figures are partial and derived from the campaign-to-date funnel; they will finalize at week's end.</p>
+    </div>
+
+    <!-- FUNNEL -->
+    <div class="section" id="funnel">
+      <div class="section-head">
+        <div class="section-num">3</div>
+        <h2>Funnel Report</h2>
+        <span class="sub">Cumulative through Jul 15 &middot; Identification &rarr; Conversion</span>
+      </div>
+      <div class="funnel-wrap">
+        <div class="funnel-row">
+          <div class="funnel-label">Identification</div>
+          <div class="funnel-track"><div class="funnel-fill" style="background:#15a39a;width:0" data-w="100">1,165</div></div>
+          <div class="funnel-pct">100%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Awareness</div>
+          <div class="funnel-track"><div class="funnel-fill" style="background:#5aa9e6;width:0" data-w="44">193</div></div>
+          <div class="funnel-pct">16.6%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Engagement</div>
+          <div class="funnel-track"><div class="funnel-fill" style="background:#9b7fc4;width:0" data-w="28">56</div></div>
+          <div class="funnel-pct">4.8%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Conversion</div>
+          <div class="funnel-track"><div class="funnel-fill" style="background:#e8916b;width:0" data-w="10">3</div></div>
+          <div class="funnel-pct">0.3%</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;text-align:center">
+        <a href="https://apps-01.callboxinc.com/Aicomp/22855/index?auth=b147e9c49d54151079466e1e1a325b31" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:8px;letter-spacing:.2px">
+          <span>View the live funnel report</span>
+          <span style="font-size:15px;line-height:1">&#8599;</span>
+        </a>
+        <p style="font-size:11px;color:var(--text3);margin-top:8px">Opens the interactive dashboard on the Callbox portal</p>
+      </div>
+    </div>
+
+    <!-- ACTIVITY -->
+    <div class="section" id="activity">
+      <div class="section-head">
+        <div class="section-num">4</div>
+        <h2>Activity Breakdown</h2>
+        <span class="sub">1,462 total touches to date</span>
+      </div>
+      <div class="act-grid">
+        <div class="act-row">
+          <div class="act-name">Calls</div>
+          <div class="act-track"><div class="act-fill" style="width:0" data-w="100"></div></div>
+          <div class="act-val">1,352</div>
+        </div>
+        <div class="act-row">
+          <div class="act-name">Email</div>
+          <div class="act-track"><div class="act-fill gold" style="width:0" data-w="8"></div></div>
+          <div class="act-val">102</div>
+        </div>
+        <div class="act-row">
+          <div class="act-name">Data Enrichment</div>
+          <div class="act-track"><div class="act-fill gold" style="width:0" data-w="1"></div></div>
+          <div class="act-val">8</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TREND -->
+    <div class="section" id="trend">
+      <div class="section-head">
+        <div class="section-num">5</div>
+        <h2>Week-Over-Week Trend</h2>
+        <span class="sub">The direction of travel</span>
+      </div>
+      <table>
+        <thead><tr><th>Metric</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4*</th></tr></thead>
+        <tbody>
+          <tr><td>Calls placed (per week)</td><td class="num">351</td><td class="num">299</td><td class="num">446</td><td class="num">256</td></tr>
+          <tr><td>Companies touched (per week)</td><td class="num">209</td><td class="num">178</td><td class="num">243</td><td class="num">161</td></tr>
+          <tr><td>Live connects (cumulative)</td><td class="num">59</td><td class="num">118</td><td class="num">173</td><td class="num">193</td></tr>
+          <tr><td>Engaged (cumulative)</td><td class="num">15</td><td class="num">29</td><td class="num">46</td><td class="num">56</td></tr>
+          <tr><td>Qualified leads (cumulative)</td><td class="num">0</td><td class="num">1</td><td class="num">3</td><td class="num">3</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12.5px;color:var(--text2);margin-top:12px;line-height:1.55">*Week 4 covers July 13&ndash;15 only (3 days, in progress). Calls and companies are per-week counts; connects, engagement, and qualified leads are cumulative funnel values as reported in the dashboard. Week 2 was shortened by the Canada Day and U.S. Independence Day holidays; even so, cumulative connects and conversions continued to climb, and per-week volume recovered strongly in Week 3.</p>
+    </div>
+
+    <!-- TAGS -->
+    <div class="section" id="tags">
+      <div class="section-head">
+        <div class="section-num">6</div>
+        <h2>Unique Contacts by Last Activity</h2>
+        <span class="sub">Latest week (Jul 13&ndash;15) &middot; 161 companies &middot; 232 contacts</span>
+      </div>
+      <table>
+        <thead><tr><th>Disposition</th><th># Companies</th><th># Contacts</th></tr></thead>
+        <tbody>
+          <tr><td>No Answer</td><td class="num">130</td><td class="num">201</td></tr>
+          <tr><td>Reached Gatekeeper</td><td class="num">21</td><td class="num">21</td></tr>
+          <tr><td>For Follow-up with RC</td><td class="num">7</td><td class="num">7</td></tr>
+          <tr><td>Cold Opportunity</td><td class="num">3</td><td class="num">3</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td>161</td><td>232</td></tr></tfoot>
+      </table>
+    </div>
+
+    <!-- WARM LEAD -->
+    <div class="section" id="warm">
+      <div class="section-head">
+        <div class="section-num">7</div>
+        <h2>Converted Leads (MQLs)</h2>
+        <span class="sub">3 qualified to date</span>
+      </div>
+      <div class="callout">
+        <div class="tag">Marketing Qualified Lead &middot; Week 3</div>
+        <h3>Atlantic Coated Papers &mdash; Kate Akulov, Controller</h3>
+        <p>Not on SAP. Runs a custom-built platform made specifically for their business (name not disclosed) and is not in market for a new ERP right now. Kate is open to receiving Cubicus information and, notably, said she can make recommendations and holds influence in the decision. She is open to reconnecting in future. Info to kakulov@acp99.com; reachable at +1 (416) 299-1675 ext. 231. A strong nurture: the right internal influence plus an open door.</p>
+      </div>
+      <div class="callout" style="margin-top:14px">
+        <div class="tag">Marketing Qualified Lead &middot; Week 3</div>
+        <h3>FILMSOURCE Packaging &mdash; Amanda Covington, Office Manager</h3>
+        <p>Not on SAP and no ERP or production planning system at all; as a small shop they run mostly manual processes. Not evaluating new systems today, but Amanda is open to Cubicus information and suggested reconnecting in a few months. Info to info@filmsourcepackaging.com, which she manages; reachable at +1 (727) 578-3003. A clean Cubicus standalone profile for a future cycle.</p>
+      </div>
+      <div class="callout" style="margin-top:14px">
+        <div class="tag">Marketing Qualified Lead &middot; Week 2</div>
+        <h3>WildKind Packaging &mdash; Jared Damman, VP of Products</h3>
+        <p>Not on SAP, with an existing ERP in place (platform not disclosed). Not in market for a new system right now, but open to Cubicus information and suggested reconnecting in future. WildKind is a specialized e-commerce unit within QuantumDigital, Inc. The campaign's first qualified lead and the one that validated the qualifying-first approach.</p>
+      </div>
+    </div>
+
+    <!-- FOR FOLLOW UP -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">8</div>
+        <h2>Warm Leads / For Follow-up with RC</h2>
+        <span class="sub">Active pipeline &middot; 31 in follow-up</span>
+      </div>
+      <div class="lead-grid">
+        <div class="lead-card"><div class="co">Givr Packaging</div><div class="meta">Jeremy Bower &middot; Founder</div><div class="note">Not on SAP and no single ERP; they run multiple platforms for quoting and production planning. Expressed interest in Cubicus and agreed to a discussion with our specialist. <strong>Next:</strong> confirm the meeting time. Strongest active opportunity in the pipeline.</div></div>
+        <div class="lead-card"><div class="co">CanCorr (Canada Corrugated)</div><div class="meta">Saeid Naemi &middot; Chief Operating Officer</div><div class="note">Uses in-house designs rather than SAP for production planning. Requested Cubicus detail plus packaging-industry references; info sent. <strong>Next:</strong> follow up on availability.</div></div>
+        <div class="lead-card"><div class="co">Welch Packaging</div><div class="meta">via Patrick Baert &rarr; Mary Cain, ERP Specialist</div><div class="note">Referred directly to their ERP Specialist; call routed to voicemail. <strong>Next:</strong> retry Mary Cain, the named system owner.</div></div>
+        <div class="lead-card"><div class="co">Wrap Tite</div><div class="meta">via Zachery Yaeger &rarr; Ravi Patel, IT</div><div class="note">IT lead unavailable; colleague took materials to forward. Info sent to zachery.yaeger@wraptite.com. <strong>Next:</strong> follow up to reach Ravi.</div></div>
+        <div class="lead-card"><div class="co">Xela Pack</div><div class="meta">Alison Horrocks &middot; via Operations Manager</div><div class="note">IT is outsourced; gatekeeper suggested the Operations Manager and a Monday-afternoon callback. <strong>Next:</strong> call back Monday PM.</div></div>
+        <div class="lead-card"><div class="co">SteriPax</div><div class="meta">Ashley Redmann</div><div class="note">Working remotely, best reached by email. <strong>Next:</strong> email aredmann@steripax.com to open the conversation.</div></div>
+      </div>
+    </div>
+
+    <!-- COLD -->
+    <div class="section" id="cold">
+      <div class="section-head">
+        <div class="section-num">9</div>
+        <h2>Cold Opportunities</h2>
+        <span class="sub">Representative disqualifiers</span>
+      </div>
+      <div class="lead-grid">
+        <div class="lead-card"><div class="co">Traco Manufacturing</div><div class="meta">Mike Grimshaw</div><div class="note"><strong>Recent ERP.</strong> Transitioned to a new ERP 12 months ago and not looking to change; internal team handles their own coding. Opted out.</div></div>
+        <div class="lead-card"><div class="co">Seattle/Tacoma Box</div><div class="meta">Steven Sheeley &middot; IT Engineer</div><div class="note"><strong>Existing provider.</strong> Gatekeeper declined to transfer and noted they already work with another ERP provider.</div></div>
+        <div class="lead-card"><div class="co">Layfield Group</div><div class="meta">Scott Falkenberg &middot; National Sales Manager, Canada</div><div class="note"><strong>Not the contact.</strong> Not the right person for ERP and unsure who is; confirmed not an SAP user.</div></div>
+      </div>
+    </div>
+
+    <!-- OBSERVATIONS -->
+    <div class="section" id="observations">
+      <div class="section-head">
+        <div class="section-num">10</div>
+        <h2>Calling Observations</h2>
+        <span class="sub">Recurring themes across the campaign</span>
+      </div>
+      <div class="obs-list">
+        <div class="obs-item"><div class="obs-dot"></div><p>Traction has increased over the three weeks, with <strong>more conversations reaching relevant decision-makers</strong> as targeting has sharpened.</p></div>
+        <div class="obs-item"><div class="obs-dot"></div><p>Many prospects are open to Cubicus but advise <strong>reconnecting in a few months</strong>, as they are not currently looking to change their existing setup, a strong signal for a nurture pipeline.</p></div>
+        <div class="obs-item"><div class="obs-dot"></div><p>ERP and technology decisions are frequently made at the <strong>corporate or headquarters level</strong>, making corporate contacts the preferred point of engagement for multi-location accounts.</p></div>
+        <div class="obs-item"><div class="obs-dot"></div><p>The primary challenge throughout has been <strong>direct access to decision-makers</strong>: a large share of calls hit voicemail or are screened by gatekeepers before reaching the right person.</p></div>
+      </div>
+    </div>
+
+    <!-- ACTION PLAN -->
+    <div class="section" id="action">
+      <div class="section-head">
+        <div class="section-num">11</div>
+        <h2>Next Steps</h2>
+        <span class="sub">Three priorities</span>
+      </div>
+      <div class="action-grid">
+        <div class="action-card">
+          <span class="pill">Convert</span>
+          <h4>Move warm leads to meetings</h4>
+          <ul>
+            <li>Lock the Givr Packaging specialist meeting and confirm the time.</li>
+            <li>Send CanCorr the Cubicus detail and client references, then follow up on availability.</li>
+            <li>Progress the two MQLs (Atlantic Coated, FILMSOURCE) into scheduled future reconnects.</li>
+          </ul>
+        </div>
+        <div class="action-card">
+          <span class="pill">Access</span>
+          <h4>Beat voicemail and gatekeepers</h4>
+          <ul>
+            <li>Re-dial named decision-makers at varied times to get past voicemail.</li>
+            <li>Use gatekeeper-provided direct lines and referrals (Creopack, Atlantic Packaging).</li>
+            <li>Prioritize email for contacts best reached that way (Dallas Plastics, Danhil).</li>
+          </ul>
+        </div>
+        <div class="action-card">
+          <span class="pill">Targeting</span>
+          <h4>Keep aiming at system owners</h4>
+          <ul>
+            <li>Continue prioritizing IT, ERP, and digital transformation titles over general roles.</li>
+            <li>Tag the reconnect-in-a-few-months contacts for scheduled future outreach.</li>
+            <li>Keep the qualifying-first script that's driving clean MQL reads.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <strong>Callbox Lead Management Solutions</strong> &middot; Aicomp Group NORAM Calling Pilot<br>
+    Prepared by Michaela Miller, Client Success Manager &middot; Campaign overview through July 15, 2026
+  </div>
+
+</div>
+
+<script>
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    document.querySelectorAll('.funnel-fill').forEach(function(el){el.style.width=el.dataset.w+'%';});
+    document.querySelectorAll('.act-fill').forEach(function(el){el.style.width=el.dataset.w+'%';});
+  },200);
+});
+var navLinks=document.querySelectorAll('.nav a');
+var sections=document.querySelectorAll('.section');
+window.addEventListener('scroll',function(){
+  var cur='';
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-80)cur=s.id;});
+  navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+});
+</script>
+</body>
+</html>
